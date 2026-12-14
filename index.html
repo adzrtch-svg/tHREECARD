@@ -1,117 +1,40 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact details preview</title>
-  <style>
-    * { box-sizing: border-box; }
+<button type="button" id="continue-button">Continue</button>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background: linear-gradient(#fdf2f0, #ff988f);
-      color: #000;
-      font: 16px system-ui, sans-serif;
-    }
+<section id="confirmation" hidden>
+  <h2 tabindex="-1">Your details have been submitted</h2>
+  <p>This is a preview. No details were sent.</p>
+</section>
 
-    main {
-      width: min(100%, 420px);
-      padding: 24px 18px;
-      border-radius: 16px;
-      background: #fdf2f0;
-    }
+<script>
+  const continueButton = document.getElementById('continue-button');
+  const confirmation = document.getElementById('confirmation');
 
-    .logo {
-      display: block;
-      width: 80px;
-      height: 80px;
-      object-fit: contain;
-      margin: 0 auto;
-    }
+  continueButton.addEventListener('click', () => {
+    document.getElementById('title').hidden = true;
+    document.querySelector('.fields').hidden = true;
+    continueButton.hidden = true;
+    confirmation.hidden = false;
+    confirmation.querySelector('h2').focus();
+  });
+</script>
 
-    .preview {
-      margin: 6px 0 18px;
-      text-align: center;
-      font-size: 13px;
-    }
+<style>
+  .fields[hidden] {
+    display: none;
+  }
 
-    h1 { margin: 0 0 20px; font-size: 28px; }
+  #confirmation {
+    padding: 20px 0;
+    text-align: center;
+  }
 
-    .fields, .row { display: grid; gap: 14px; }
-    .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #confirmation h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+  }
 
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    input, button {
-      width: 100%;
-      min-height: 48px;
-      border-radius: 9px;
-      font: inherit;
-    }
-
-    input {
-      padding: 10px 12px;
-      border: 1px solid #858585;
-      background: #fff;
-      color: #000;
-    }
-
-    button {
-      margin-top: 20px;
-      border: 0;
-      background: #000;
-      color: #fdf2f0;
-      font-weight: 700;
-      opacity: 1;
-    }
-  </style>
-</head>
-<body>
-  <main aria-labelledby="title">
-    <img
-      class="logo"
-      src="https://www.three.co.uk/content/experience-fragments/threedigital/uk/en/site/header/master/_jcr_content/root/header/top/logo.coreimg.svg/1668177162294/three-logo.svg"
-      alt="Three"
-      width="80"
-      height="80"
-    >
-    <p class="preview">Design preview</p>
-    <h1 id="title">Contact details</h1>
-
-    <div class="fields">
-      <div>
-        <label for="contact-number">Contact number</label>
-        <input id="contact-number" type="tel" placeholder="Enter phone number" readonly>
-      </div>
-
-      <div class="row">
-        <div>
-          <label for="first-name">First name</label>
-          <input id="first-name" type="text" placeholder="First name" readonly>
-        </div>
-        <div>
-          <label for="last-name">Last name</label>
-          <input id="last-name" type="text" placeholder="Last name" readonly>
-        </div>
-      </div>
-
-      <div>
-        <label for="billing-postcode">Billing postcode</label>
-        <input id="billing-postcode" type="text" placeholder="Enter postcode" readonly>
-      </div>
-    </div>
-
-    <button type="button" disabled>Continue</button>
-  </main>
-</body>
-</html>
+  #confirmation p {
+    margin: 0;
+    font-size: 14px;
+  }
+</style>
