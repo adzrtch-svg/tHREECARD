@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact details preview</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -18,7 +16,7 @@
       padding: 16px;
       background: linear-gradient(#fdf2f0, #ff988f);
       color: #000;
-      font-family: system-ui, sans-serif;
+      font: 16px system-ui, sans-serif;
     }
 
     main {
@@ -28,11 +26,12 @@
       background: #fdf2f0;
     }
 
-    .brand {
+    .logo {
       display: block;
-      margin: 0 auto;
+      width: 80px;
+      height: 80px;
       object-fit: contain;
-      mix-blend-mode: multiply;
+      margin: 0 auto;
     }
 
     .preview {
@@ -41,21 +40,10 @@
       font-size: 13px;
     }
 
-    h1 {
-      margin: 0 0 20px;
-      font-size: clamp(24px, 6vw, 30px);
-    }
+    h1 { margin: 0 0 20px; font-size: 28px; }
 
-    .fields {
-      display: grid;
-      gap: 14px;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .fields, .row { display: grid; gap: 14px; }
+    .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     label {
       display: block;
@@ -64,26 +52,25 @@
       font-weight: 600;
     }
 
-    input {
+    input, button {
       width: 100%;
       min-height: 48px;
-      padding: 10px 12px;
-      border: 1px solid #858585;
       border-radius: 9px;
-      background: #fff;
-      color: #000;
       font: inherit;
     }
 
+    input {
+      padding: 10px 12px;
+      border: 1px solid #858585;
+      background: #fff;
+      color: #000;
+    }
+
     button {
-      width: 100%;
-      min-height: 48px;
       margin-top: 20px;
       border: 0;
-      border-radius: 9px;
       background: #000;
       color: #fdf2f0;
-      font: inherit;
       font-weight: 700;
       opacity: 1;
     }
@@ -91,7 +78,13 @@
 </head>
 <body>
   <main aria-labelledby="title">
-    <img class="brand" src="three-logo.webp" alt="Three" width="80" height="80">
+    <img
+      class="logo"
+      src="https://www.three.co.uk/content/experience-fragments/threedigital/uk/en/site/header/master/_jcr_content/root/header/top/logo.coreimg.svg/1668177162294/three-logo.svg"
+      alt="Three"
+      width="80"
+      height="80"
+    >
     <p class="preview">Design preview</p>
     <h1 id="title">Contact details</h1>
 
