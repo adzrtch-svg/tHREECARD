@@ -1,40 +1,115 @@
-<button type="button" id="continue-button">Continue</button>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact details demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
-<section id="confirmation" hidden>
-  <h2 tabindex="-1">Your details have been submitted</h2>
-  <p>This is a preview. No details were sent.</p>
-</section>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: linear-gradient(to bottom, #ff7d69, #ffa39d 58%, #fbd8e6);
+      color: #000;
+      font: 16px system-ui, sans-serif;
+    }
 
-<script>
-  const continueButton = document.getElementById('continue-button');
-  const confirmation = document.getElementById('confirmation');
+    main {
+      width: min(100%, 420px);
+      min-height: 440px;
+      padding: 24px;
+      border-radius: 16px;
+      background: #fdf2f0;
+    }
 
-  continueButton.addEventListener('click', () => {
-    document.getElementById('title').hidden = true;
-    document.querySelector('.fields').hidden = true;
-    continueButton.hidden = true;
-    confirmation.hidden = false;
-    confirmation.querySelector('h2').focus();
-  });
-</script>
+    h1 { margin: 0 0 18px; font-size: 28px; }
+    .preview-label { margin: 0 0 12px; font-size: 13px; }
+    .fields, .row { display: grid; gap: 14px; }
+    .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
 
-<style>
-  .fields[hidden] {
-    display: none;
-  }
+    input, button {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 9px;
+      font: inherit;
+    }
 
-  #confirmation {
-    padding: 20px 0;
-    text-align: center;
-  }
+    input {
+      padding: 10px 12px;
+      border: 1px solid #858585;
+      background: #fff;
+    }
 
-  #confirmation h2 {
-    margin: 0 0 8px;
-    font-size: 24px;
-  }
+    button {
+      border: 0;
+      background: #000;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-  #confirmation p {
-    margin: 0;
-    font-size: 14px;
-  }
-</style>
+    .confirmation {
+      padding: 56px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="preview-label">Design preview</p>
+
+    <section id="details" aria-labelledby="details-title">
+      <h1 id="details-title">Contact details</h1>
+
+      <div class="fields">
+        <div>
+          <label for="contact-number">Contact number</label>
+          <input id="contact-number" type="tel" placeholder="Enter phone number" readonly>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="first-name">First name</label>
+            <input id="first-name" type="text" placeholder="First name" readonly>
+          </div>
+          <div>
+            <label for="last-name">Last name</label>
+            <input id="last-name" type="text" placeholder="Last name" readonly>
+          </div>
+        </div>
+
+        <div>
+          <label for="postcode">Billing postcode</label>
+          <input id="postcode" type="text" placeholder="Enter postcode" readonly>
+        </div>
+
+        <button id="continue-button" type="button">Continue</button>
+      </div>
+    </section>
+
+    <section id="confirmation" class="confirmation" aria-labelledby="confirmation-title" hidden>
+      <h1 id="confirmation-title" tabindex="-1">Your details have been submitted</h1>
+      <p>This is a preview. No details were sent.</p>
+    </section>
+  </main>
+
+  <script>
+    const details = document.getElementById('details');
+    const confirmation = document.getElementById('confirmation');
+    const confirmationTitle = document.getElementById('confirmation-title');
+
+    document.getElementById('continue-button').addEventListener('click', () => {
+      details.hidden = true;
+      confirmation.hidden = false;
+      confirmationTitle.focus();
+    });
+  </script>
+</body>
+</html>
